@@ -165,6 +165,8 @@
       --kuragin-light: #f0e6f5;
       --bezukhov: #b8860b;
       --bezukhov-light: #f5f0e6;
+      --history: #4a6fa5;
+      --history-light: #e6eef7;
     }
 
     /* ---------- ВСТУПЛЕНИЕ ---------- */
@@ -416,6 +418,108 @@
 
     .family-card.hidden {
       display: none;
+    }
+
+    /* ---------- НОВАЯ ВКЛАДКА: ИСТОРИЧЕСКИЕ ЛИЧНОСТИ ---------- */
+    .history-tab-wrapper {
+      margin: 30px 0 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .history-tab-btn {
+      padding: 12px 36px;
+      font-size: 17px;
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 600;
+      background: rgba(255, 253, 246, 0.7);
+      border: 2px solid var(--history);
+      cursor: pointer;
+      transition: all 0.4s ease;
+      letter-spacing: 0.8px;
+      color: var(--history);
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(4px);
+    }
+
+    .history-tab-btn:hover,
+    .history-tab-btn.active {
+      background: var(--history);
+      color: #f5f1e8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(74, 111, 165, 0.25);
+    }
+
+    .history-panel {
+      display: none;
+      margin-top: 30px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .history-panel.active {
+      display: block;
+    }
+
+    .history-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .history-card {
+      background: linear-gradient(180deg, rgba(255, 253, 246, 0.95), rgba(245, 241, 230, 0.95));
+      border: 1px solid #c5bfae;
+      border-left: 5px solid var(--history);
+      border-radius: 4px;
+      padding: 28px 32px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+      transition: all 0.4s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .history-card:hover {
+      box-shadow: 0 12px 35px rgba(74, 111, 165, 0.15);
+      transform: translateY(-4px);
+      border-left-color: #2d4a6b;
+    }
+
+    .history-card h4 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 26px;
+      margin: 0 0 6px 0;
+      color: #2b2b2b;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .history-card .history-role {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 16px;
+      font-style: italic;
+      color: var(--history);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .history-card p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.8;
+      color: #3a3529;
+    }
+
+    .history-card .history-accent {
+      display: inline-block;
+      width: 30px;
+      height: 2px;
+      background: var(--history);
+      margin-bottom: 12px;
+      opacity: 0.6;
     }
 
     /* ---------- КНОПКА ВИКТОРИНЫ ---------- */
@@ -1072,6 +1176,10 @@
       .quiz-modal {
         padding: 30px 25px;
       }
+
+      .history-card {
+        padding: 22px 24px;
+      }
     }
 
     @media (max-width: 600px) {
@@ -1136,6 +1244,14 @@
       .quiz-option {
         font-size: 15px;
         padding: 12px 16px;
+      }
+
+      .history-card {
+        padding: 18px 18px;
+      }
+
+      .history-card h4 {
+        font-size: 22px;
       }
     }
   </style>
@@ -1202,6 +1318,41 @@
     <div class="family-card" data-family="rostov" onclick="showFamily('rostov')">Ростовы</div>
     <div class="family-card" data-family="kuragin" onclick="showFamily('kuragin')">Курагины</div>
     <div class="family-card" data-family="bezukhov" onclick="showFamily('bezukhov')">Безуховы</div>
+  </div>
+
+  <!-- ===== НОВАЯ ВКЛАДКА: ИСТОРИЧЕСКИЕ ЛИЧНОСТИ ===== -->
+  <div class="history-tab-wrapper">
+    <button class="history-tab-btn" id="historyTabBtn" onclick="toggleHistoryPanel()">
+      🏛 Исторические личности
+    </button>
+  </div>
+
+  <div class="history-panel" id="historyPanel">
+    <div class="history-grid">
+      <!-- Кутузов -->
+      <div class="history-card">
+        <h4>Михаил Илларионович Кутузов</h4>
+        <div class="history-role">Главнокомандующий русской армией</div>
+        <div class="history-accent"></div>
+        <p>Главнокомандующий русской армией во время Отечественной войны 1812 года. Опытный, мудрый и осторожный полководец, который заботился о сохранении армии и судьбе России. Несмотря на давление со стороны окружающих, принял решение оставить Москву, чтобы сберечь войска. Умело руководил армией и поддерживал солдат. Считал главным не отдельные сражения, а сохранение народа и армии.</p>
+      </div>
+
+      <!-- Александр I -->
+      <div class="history-card">
+        <h4>Александр I</h4>
+        <div class="history-role">Российский император</div>
+        <div class="history-accent"></div>
+        <p>Российский император во время Отечественной войны 1812 года. Сначала надеялся на мирное решение конфликта с Наполеоном, но после вторжения французской армии отказался идти на уступки. Поддерживал борьбу России против захватчиков и стремился к победе. После изгнания французской армии стал одним из главных участников создания нового порядка в Европе.</p>
+      </div>
+
+      <!-- Наполеон -->
+      <div class="history-card">
+        <h4>Наполеон Бонапарт</h4>
+        <div class="history-role">Французский император и полководец</div>
+        <div class="history-accent"></div>
+        <p>Французский император и талантливый полководец, стремившийся к завоеванию новых территорий и господству в Европе. В 1812 году вторгся в Россию во главе огромной армии. Захватил Москву, однако не смог добиться мира и столкнулся с сопротивлением русской армии и народа. Из-за неудачного похода, нехватки продовольствия, трудностей отступления и сопротивления русских войск потерпел поражение и был вынужден покинуть Россию.</p>
+      </div>
+    </div>
   </div>
 
   <!-- КНОПКА ВИКТОРИНЫ -->
@@ -1444,6 +1595,10 @@
   }
 
   function showFamily(id) {
+    // Hide the history panel when a family tree is shown
+    document.getElementById('historyPanel').classList.remove('active');
+    document.getElementById('historyTabBtn').classList.remove('active');
+
     document.querySelectorAll(".tree").forEach(tree => {
       tree.classList.remove("active");
     });
@@ -1471,6 +1626,28 @@
     
     closeBio();
     applySearch(searchQuery);
+  }
+
+  function toggleHistoryPanel() {
+    const panel = document.getElementById('historyPanel');
+    const btn = document.getElementById('historyTabBtn');
+    const isActive = panel.classList.contains('active');
+
+    if (isActive) {
+      panel.classList.remove('active');
+      btn.classList.remove('active');
+    } else {
+      // Close all trees when opening history
+      document.querySelectorAll('.tree').forEach(tree => tree.classList.remove('active'));
+      panel.classList.add('active');
+      btn.classList.add('active');
+      closeBio();
+
+      // Scroll to the history panel
+      setTimeout(() => {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
   }
 
   function showBio(personElement) {
